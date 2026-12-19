@@ -71,11 +71,11 @@ npm run preview
 
 `vercel.json` also configures clean SPA routing and `Content-Disposition: attachment` headers for `/assets/Hetvi_Bhamre_Resume.pdf`.
 
-## Contact Form Integration (Optional Setup)
+## Contact Form Behavior & Optional Backend Setup
 
-Currently, the contact form validates user input and **does not pretend to send emails** because no backend service is configured. After validation, visitors can either open their default email client pre-filled with the message (`mailto:`) or copy the formatted draft.
+Clicking **Prepare Message** validates all fields and immediately opens the visitor's default email app (`mailto:`) pre-filled with the recipient (`hetvibhamare@gmail.com`), subject, and formatted message body. Because no backend server is required, this works directly on Vercel. It also displays **Open Email App**, **Open in Gmail (Web)**, and **Copy Draft** buttons in case a visitor's device does not have a default mail client configured.
 
-To enable direct form submissions later, connect one of these services in `src/components/Contact.tsx`:
+To enable direct silent form submissions later, connect one of these services in `src/components/Contact.tsx`:
 - **Formspree:** Create a form endpoint and `fetch('https://formspree.io/f/YOUR_ID', { method: 'POST', ... })`.
 - **Web3Forms:** Submit JSON with your access key via `https://api.web3forms.com/submit`.
 - **EmailJS:** Use `@emailjs/browser` with your service ID, template ID, and public key.

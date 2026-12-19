@@ -70,6 +70,22 @@ export function Contact() {
     }
   };
 
+  const buildEmailBody = (form: FormValues) =>
+    `Hi Hetvi,\n\n${form.message.trim()}\n\n—\n${form.name.trim()}\n${form.email.trim()}`;
+
+  const buildMailtoHref = (form: FormValues = values) => {
+    const subject = encodeURIComponent(form.subject.trim());
+    const body = encodeURIComponent(buildEmailBody(form));
+    return `mailto:${PERSONAL_INFO.email}?subject=${subject}&body=${body}`;
+  };
+
+  const buildGmailComposeHref = (form: FormValues = values) => {
+    const to = encodeURIComponent(PERSONAL_INFO.email);
+    const subject = encodeURIComponent(form.subject.trim());
+    const body = encodeURIComponent(buildEmailBody(form));
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`;
+  };
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const validationErrors = validate(values);
@@ -78,17 +94,12 @@ export function Contact() {
       setPrepared(false);
       return;
     }
-    // Honest state: no backend or email service is currently configured.
-    setPrepared(true);
-  };
 
-  const buildMailtoHref = () => {
-    const body = `Hi Hetvi,\n\n${values.message.trim()}\n\n—\n${values.name.trim()}\n${values.email.trim()}`;
-    const params = new URLSearchParams({
-      subject: values.subject.trim(),
-      body,
-    });
-    return `mailto:${PERSONAL_INFO.email}?${params.toString().replace(/\+/g, '%20')}`;
+    const mailtoHref = buildMailtoHref(values);
+    setPrepared(true);
+
+    // Immediately redirect to the visitor's default email client with pre-filled details.
+    window.location.href = mailtoHref;
   };
 
   const handleCopyEmail = async () => {
@@ -363,19 +374,18 @@ export function Contact() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="rounded-2xl border border-amber-400/30 bg-amber-500/[0.08] p-4 text-sm text-amber-100"
+                  className="rounded-2xl border border-cyan-400/30 bg-cyan-500/[0.08] p-4 text-sm text-cyan-50"
                 >
                   <div className="flex items-start gap-3">
-                    <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
+                    <Info className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" />
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold text-white">
-                        Form validated — email delivery backend not configured yet
+                        Opening your email app with your draft…
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-amber-100/85">
-                        Your message was not sent automatically because no backend
-                        service (such as Formspree, EmailJS, or Web3Forms) is connected
-                        yet. You can send it immediately using your email app or copy
-                        the formatted draft below.
+                      <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                        Your message has been pre-filled in your default email app
+                        (not sent automatically from this site). If your browser did
+                        not open an email app, choose an option below:
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2.5">
                         <a
@@ -383,7 +393,16 @@ export function Contact() {
                           className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-500 via-blue-500 to-cyan-500 px-3.5 py-2 text-xs font-semibold text-white transition hover:opacity-95"
                         >
                           <Mail className="h-3.5 w-3.5" />
-                          Open in Email App
+                          Open Email App
+                        </a>
+                        <a
+                          href={buildGmailComposeHref()}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-lg border border-blue-400/35 bg-blue-500/15 px-3.5 py-2 text-xs font-semibold text-blue-100 transition hover:bg-blue-500/25 hover:text-white"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                          Open in Gmail (Web)
                         </a>
                         <button
                           type="button"
@@ -409,8 +428,8 @@ export function Contact() {
               )}
 
               <div className="flex flex-col items-start justify-between gap-4 pt-1 sm:flex-row sm:items-center">
-                <p className="text-xs text-slate-500">
-                  Direct submission requires an email service integration (see README).
+                <p className="text-xs text-slate-400">
+                  Clicking Prepare Message opens your email app with this draft pre-filled.
                 </p>
                 <button
                   type="submit"
