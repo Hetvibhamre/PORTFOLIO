@@ -1,0 +1,348 @@
+import type {
+  AchievementItem,
+  EducationItem,
+  ExpertiseArea,
+  NavItem,
+  ProjectItem,
+  SkillCategory,
+} from '../types/portfolio';
+
+export const PERSONAL_INFO = {
+  fullName: 'HETVI ADHIKAR BHAMRE',
+  displayName: 'Hetvi Bhamre',
+  initials: 'HB',
+  headline: 'Building Intelligent Experiences Through Code & Design.',
+  roles: [
+    'Software Developer',
+    'AI Enthusiast',
+    'UI/UX Designer',
+    'Frontend Developer',
+  ],
+  heroIntro:
+    'I am passionate about building innovative software solutions, exploring artificial intelligence, and creating intuitive digital experiences. I enjoy working across software development, frontend technologies, and UI/UX design to turn ideas into meaningful products.',
+  aboutParagraphs: [
+    'I am an Information Technology professional with an interest in software development, artificial intelligence, and UI/UX design. I enjoy exploring new technologies, solving problems, and developing practical applications that combine functionality with good user experience.',
+    'My interests include building software applications, working with AI-based solutions, designing user-friendly interfaces, and continuously improving my technical skills.',
+  ],
+  email: 'hetvibhamare@gmail.com',
+  phoneDisplay: '+91 7972995665',
+  phoneHref: 'tel:+917972995665',
+  githubUrl: 'https://github.com/Hetvibhamre',
+  linkedinUrl: 'https://linkedin.com/in/hetvi-bhamre-3425442ab',
+  resumeUrl: '/assets/Hetvi_Bhamre_Resume.pdf',
+  resumeFileName: 'Hetvi_Bhamre_Resume.pdf',
+  photoUrl: '/assets/hetvi-photo.jpg',
+  photoAlt: 'Portrait photograph of Hetvi Adhikar Bhamre standing at SVKM’s NMIMS University',
+} as const;
+
+export const NAV_ITEMS: NavItem[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'expertise', label: 'Expertise' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'education', label: 'Education' },
+  { id: 'achievements', label: 'Achievements' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export const EXPERTISE_AREAS: ExpertiseArea[] = [
+  {
+    id: 'software-development',
+    index: '01',
+    title: 'Software Development',
+    subtitle: 'Structured systems, backend logic & clean engineering.',
+    accent: 'blue',
+    skills: [
+      'Java',
+      'Python',
+      'Object-Oriented Programming',
+      'Data Structures and Algorithms',
+      'Backend Development',
+      'Spring Boot',
+      'REST APIs',
+      'Database Management',
+    ],
+  },
+  {
+    id: 'artificial-intelligence',
+    index: '02',
+    title: 'Artificial Intelligence',
+    subtitle: 'Applied computer vision, OCR & intelligent workflows.',
+    accent: 'cyan',
+    skills: [
+      'Machine Learning Fundamentals',
+      'Computer Vision',
+      'YOLO',
+      'OCR',
+      'AI-Based Applications',
+      'Prompt Engineering',
+      'Python',
+    ],
+  },
+  {
+    id: 'ui-ux-design',
+    index: '03',
+    title: 'UI/UX Design',
+    subtitle: 'Human-centered interfaces, wireframes & prototypes.',
+    accent: 'violet',
+    skills: [
+      'User Interface Design',
+      'User Experience Design',
+      'Wireframing',
+      'Prototyping',
+      'Responsive Design',
+      'Figma',
+      'Design Thinking',
+    ],
+  },
+  {
+    id: 'frontend-development',
+    index: '04',
+    title: 'Frontend Development',
+    subtitle: 'Modern, responsive & accessible web interfaces.',
+    accent: 'indigo',
+    skills: [
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'React.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'Responsive Web Development',
+    ],
+  },
+];
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    id: 'languages',
+    title: 'Programming Languages',
+    accent: 'blue',
+    skills: ['Java', 'Python', 'C', 'C++', 'C#', 'JavaScript', 'TypeScript', 'SQL'],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend Development',
+    accent: 'indigo',
+    skills: ['HTML', 'CSS', 'React.js', 'Tailwind CSS', 'JavaScript', 'TypeScript', 'jQuery'],
+  },
+  {
+    id: 'backend',
+    title: 'Backend Development',
+    accent: 'violet',
+    skills: [
+      'Spring Boot',
+      'Spring Framework',
+      'Hibernate',
+      'Node.js',
+      'Express.js',
+      'REST APIs',
+    ],
+  },
+  {
+    id: 'databases',
+    title: 'Databases',
+    accent: 'cyan',
+    skills: ['MySQL', 'SQLite', 'SQL Server', 'Firebase', 'DBMS'],
+  },
+  {
+    id: 'ai-ml',
+    title: 'AI & Machine Learning',
+    accent: 'cyan',
+    skills: [
+      'Machine Learning',
+      'YOLO11n',
+      'PaddleOCR',
+      'OpenCV',
+      'Computer Vision',
+      'AI & Prompt Engineering',
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Tools & Platforms',
+    accent: 'violet',
+    skills: [
+      'Git',
+      'GitHub',
+      'VS Code',
+      'IntelliJ IDEA',
+      'Android Studio',
+      'Power BI',
+      'Tableau',
+      'Figma',
+      'Excel',
+    ],
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'routogether',
+    index: '01',
+    title: 'ROUTOGETHER',
+    category: 'Full-Stack Web Platform',
+    description:
+      'A group travel booking platform designed to simplify group trip planning and coordination. It includes a structured booking workflow with Interested, Committed, and Confirmed stages, along with an admin-side RFP generation system.',
+    highlights: ['Interested → Committed → Confirmed flow', 'Admin-side RFP generation'],
+    technologies: [
+      'React.js',
+      'TypeScript',
+      'Node.js',
+      'Express.js',
+      'Prisma',
+      'SQLite',
+      'Tailwind CSS',
+    ],
+    githubUrl: 'https://github.com/Hetvibhamre/Routogether',
+    image: '/assets/projects/routogether.jpg',
+    imageAlt:
+      'Futuristic travel route illustration with glowing violet, blue, and cyan pathways converging over a dark globe',
+    accent: 'violet',
+  },
+  {
+    id: 'agriconnect',
+    index: '02',
+    title: 'AgriConnect',
+    category: 'Marketplace & Management Platform',
+    description:
+      'An agriculture marketplace platform connecting farmers and buyers. It provides product listings, inventory management, image uploads, role-based authentication, district-wise market prices, and an earnings dashboard.',
+    highlights: ['Role-based authentication', 'District-wise market prices & earnings dashboard'],
+    technologies: [
+      'Java',
+      'Spring Boot',
+      'React.js',
+      'MySQL',
+      'Hibernate',
+      'Tailwind CSS',
+    ],
+    githubUrl: 'https://github.com/Hetvibhamre/AgriTech',
+    image: '/assets/projects/agriconnect.jpg',
+    imageAlt:
+      'Geometric smart agriculture network illustration with luminous cyan and blue terraced contours',
+    accent: 'cyan',
+  },
+  {
+    id: 'campusride',
+    index: '03',
+    title: 'CampusRide',
+    category: 'Android Mobile Application',
+    description:
+      'A campus transportation management application designed to simplify student bus pass and transportation-related activities. It supports different user roles, including students, administrators, and security personnel.',
+    highlights: ['Digital bus pass workflow', 'Student, Admin & Security roles'],
+    technologies: ['Java', 'Android Studio', 'SQLite', 'Firebase'],
+    githubUrl: 'https://github.com/Hetvibhamre/CampusRide',
+    image: '/assets/projects/campusride.jpg',
+    imageAlt:
+      'Isometric dark glass mobile illustration depicting a smart campus shuttle route and digital pass nodes',
+    accent: 'indigo',
+  },
+  {
+    id: 'hsrp-ai',
+    index: '04',
+    title: 'AI-Assisted HSRP Compliance Assessment and Decision Support System',
+    shortTitle: 'HSRP AI Compliance System',
+    category: 'Computer Vision & Decision Support',
+    description:
+      'An AI-assisted system designed to detect vehicle number plates, extract registration details using OCR, and assess visible HSRP-related compliance indicators. It provides decision-support outputs such as compliant, warning, vendor recommendation, and officer review.',
+    highlights: ['Number plate detection & OCR', 'Compliant / warning / officer-review outputs'],
+    technologies: [
+      'Python',
+      'YOLO11n',
+      'PaddleOCR',
+      'OpenCV',
+      'Machine Learning',
+      'Computer Vision',
+    ],
+    githubUrl: 'https://github.com/Hetvibhamre/HSRP-capstone',
+    image: '/assets/projects/hsrp-ai.jpg',
+    imageAlt:
+      'Computer vision visualization showing glowing optical detection lines scanning a vehicle front plate region',
+    accent: 'blue',
+  },
+];
+
+export const EDUCATION: EducationItem[] = [
+  {
+    id: 'nmims',
+    institution: 'MPSTME, NMIMS University',
+    qualification: 'B.Tech – Information Technology',
+    duration: '2023–2027',
+    scoreLabel: 'CGPA',
+    scoreValue: '7.00/10.00',
+    logo: '/assets/nmims-logo.jpg',
+    logoAlt: 'SVKM’s NMIMS Deemed-to-be University official logo',
+    accent: 'violet',
+  },
+  {
+    id: 'rc-patel-hsc',
+    institution: 'R.C. Patel English Medium Junior College',
+    qualification: 'HSC – Maharashtra State Board',
+    duration: '2021–2023',
+    scoreLabel: 'Percentage',
+    scoreValue: '85.86%',
+    accent: 'blue',
+  },
+  {
+    id: 'amrishbhai-ssc',
+    institution: 'Amrishbhai R. Patel School',
+    qualification: 'SSC – CBSE',
+    duration: '2020–2021',
+    scoreLabel: 'Percentage',
+    scoreValue: '71.4%',
+    accent: 'cyan',
+  },
+];
+
+export const ACHIEVEMENTS: AchievementItem[] = [
+  {
+    id: 'intra-college-winner',
+    title: 'Winner – Intra-College Hackathon',
+    issuer: 'Hackathon Achievement',
+    type: 'Hackathon',
+    accent: 'violet',
+  },
+  {
+    id: 'logitech-aspire',
+    title: 'Logitech Aspire for Her Hackathon – Zonal Round',
+    issuer: 'Logitech',
+    type: 'Hackathon',
+    accent: 'cyan',
+  },
+  {
+    id: 'aws-cloud-architecting',
+    title: 'AWS Academy Graduate – Cloud Architecting Badge',
+    issuer: 'AWS Academy',
+    type: 'Badge',
+    accent: 'blue',
+  },
+  {
+    id: 'dsa-java',
+    title: 'Data Structures and Algorithms with Java',
+    issuer: 'Apna College',
+    type: 'Certification',
+    accent: 'blue',
+  },
+  {
+    id: 'web-dev',
+    title: 'Web Development',
+    issuer: 'Apna College',
+    type: 'Certification',
+    accent: 'indigo',
+  },
+  {
+    id: 'iit-bombay-ds',
+    title: 'Data Science Workshop',
+    issuer: 'IIT Bombay Techfest',
+    type: 'Workshop',
+    accent: 'cyan',
+  },
+  {
+    id: 'managing-projects-ai',
+    title: 'Managing Projects Using AI',
+    issuer: 'Coursera / AIcerts',
+    type: 'Certification',
+    accent: 'violet',
+  },
+];
